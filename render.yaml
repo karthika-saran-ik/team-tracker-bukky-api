@@ -1,0 +1,18 @@
+databases:
+  - name: team-tracker-db
+    plan: free
+    databaseName: team_tracker
+    user: team_tracker_user
+
+services:
+  - type: web
+    name: team-tracker-bukky-api
+    plan: free
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: team-tracker-db
+          property: connectionString
